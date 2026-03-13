@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Z-bux Miner</title>
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#1e1e1e;
+    color:white;
+}
+button{
+    padding:10px 20px;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Z-bux Miner</h1>
+
+<h2 id="problem"></h2>
+
+<input id="answer" type="number">
+<button onclick="check()">Mine Z-bux</button>
+
+<p id="result"></p>
+<p id="stats"></p>
+
+<script>
+
+let coins = 0
+let solved = 0
+let streak = 0
+let answer = 0
+
+function generate(){
+
+let difficulty = Math.floor(solved/100)+1
+
+let a,b,op
+
+if(difficulty==1){
+a=Math.floor(Math.random()*10)+1
+b=Math.floor(Math.random()*10)+1
+op=["+","-"][Math.floor(Math.random()*2)]
+}
+else{
+a=Math.floor(Math.random()*50)+1
+b=Math.floor(Math.random()*20)+1
+op=["+","-","*"][Math.floor(Math.random()*3)]
+}
+
+answer = eval(a+op+b)
+
+document.getElementById("problem").innerText = a+" "+op+" "+b+" = ?"
+
+update()
+
+}
+
+function check(){
+
+let user = Number(document.getElementById("answer").value)
+
+if(user==answer){
+
+coins++
+solved++
+streak++
+
+if(streak%10==0){
+coins+=5
+document.getElementById("result").innerText="🔥 +5 Z-bux streak bonus!"
+}
+else{
+document.getElementById("result").innerText="+1 Z-bux mined!"
+}
+
+}
+else{
+streak=0
+document.getElementById("result").innerText="Wrong answer!"
+}
+
+document.getElementById("answer").value=""
+
+generate()
+
+}
+
+function update(){
+document.getElementById("stats").innerText=
+"Z-bux: "+coins+" | Solved: "+solved+" | Streak: "+streak
+}
+
+generate()
+
+</script>
+
+</body>
+</html>
